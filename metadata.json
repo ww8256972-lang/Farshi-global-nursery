@@ -1,0 +1,6 @@
+{
+  "name": "Farsi Global Nursery",
+  "description": "Luxury botanical nursery offering authentic fruit trees, flowering Amaryllis, indoor Aglaonema, forestry saplings, plant care guidance, and direct WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-forest-950: #091B12;
+  --color-forest-900: #0E271B;
+  --color-forest-800: #143726;
+  --color-emerald-700: #194A33;
+  --color-emerald-600: #216143;
+  --color-sage-100: #EBF0E7;
+  --color-sage-200: #D8E2D2;
+  --color-cream-50: #FAFBF7;
+  --color-cream-100: #F4F6EF;
+  --color-gold-400: #D4B06A;
+  --color-gold-500: #BA9348;
+  --color-gold-600: #9C7835;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: #F6F7F2;
+    color: #11241B;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Crystal liquid-glass surfaces (never layered over active WebGL canvas) */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(20, 55, 38, 0.1);
+  box-shadow: 0 12px 36px rgba(10, 31, 21, 0.06);
+}
+
+.glass-surface-strong {
+  background: rgba(250, 251, 247, 0.92);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(20, 55, 38, 0.12);
+  box-shadow: 0 20px 50px rgba(10, 31, 21, 0.1);
+}
+
+/* Subtle solid/alpha surface safe over Three.js hero canvas (no backdrop-blur stall) */
+.hero-canvas-card {
+  background: rgba(14, 39, 27, 0.78);
+  border: 1px solid rgba(212, 176, 106, 0.25);
+  box-shadow: 0 24px 64px rgba(4, 14, 9, 0.42);
+}
+
+.card-hover-lift {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(12, 35, 24, 0.12);
+  border-color: rgba(25, 74, 51, 0.24);
+}
+
+/* Luxury botanical outer frame (never filters or alters image pixels) */
+.luxury-frame {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  will-change: transform;
+  overflow: hidden;
+}
+
+.luxury-frame-gold {
+  padding: 2px;
+  background: linear-gradient(
+    130deg,
+    rgba(212, 176, 106, 0.72),
+    rgba(25, 74, 51, 0.38),
+    rgba(234, 206, 146, 0.85),
+    rgba(20, 55, 38, 0.42)
+  );
+  background-size: 220% 220%;
+  animation: botanicalBorderDrift 9s ease-in-out infinite;
+}
+
+@keyframes botanicalBorderDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.luxury-sheen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 252, 240, 0.22) 48%,
+    transparent 66%
+  );
+  transform: translateX(-115%) translateZ(0);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+}
+
+.luxury-frame:hover .luxury-sheen {
+  opacity: 1;
+  transform: translateX(115%) translateZ(0);
+}
+
+/* Ultra-smooth subtle Ken Burns ambient motion strictly on compositor transform */
+@keyframes softKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: softKenBurns 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Royal Crest Frame for the official Farsi Global Nursery Banner (never alters banner pixels) */
+.royal-crest-frame {
+  position: relative;
+  padding: 3px;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    125deg,
+    #f2d58b 0%,
+    #9f772e 22%,
+    #1f5f3f 46%,
+    #e8ca7e 68%,
+    #133a27 84%,
+    #f2d58b 100%
+  );
+  background-size: 260% 260%;
+  animation: royalCrestDrift 10s ease-in-out infinite;
+  box-shadow:
+    0 24px 68px rgba(3, 14, 9, 0.56),
+    0 0 0 1px rgba(242, 213, 139, 0.25),
+    0 0 42px rgba(212, 176, 106, 0.16);
+}
+
+@media (min-width: 640px) {
+  .royal-crest-frame {
+    padding: 4px;
+    border-radius: 1.75rem;
+  }
+}
+
+@keyframes royalCrestDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Delicate compositor-only shimmer sweep across the outer frame */
+.royal-frame-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.royal-frame-glint::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 249, 224, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  animation: royalGlintSweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes royalGlintSweep {
+  0%, 58% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(440%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* Ultra-lightweight floating botanical particles (pure transform/opacity, mobile-safe) */
+@keyframes floatPetalSoft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+.animate-float-soft {
+  animation: floatPetalSoft 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels on small phones */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F6EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4CEBE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #194A33;
+}
