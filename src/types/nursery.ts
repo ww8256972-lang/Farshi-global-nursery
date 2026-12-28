@@ -88,6 +88,9 @@ export interface SiteContent {
   taglineSecondary: string;
   whatsappDisplay: string;
   whatsappNumber: string;
+  instagramHandle?: string;
+  instagramUrl?: string;
+  address?: string;
   heroHeadline: string;
   heroSubheadline: string;
   announcementText: string;

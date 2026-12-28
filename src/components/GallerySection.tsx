@@ -188,6 +188,7 @@ export default function GallerySection({ media }: GallerySectionProps) {
         {TABS.map((tab) => {
           const count =
             tab.id === 'all' ? media.length : media.filter((m) => m.kind === tab.id).length;
+          if (tab.id === 'uncategorized' && count === 0) return null;
           const active = filter === tab.id;
           return (
             <button

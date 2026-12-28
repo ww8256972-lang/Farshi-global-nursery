@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Instagram, MessageCircle, Sparkles } from 'lucide-react';
 import BotanicalHeroCanvas from './BotanicalHeroCanvas.tsx';
 import SafeImage from './SafeImage.tsx';
 import type { SiteContent } from '../types/nursery.ts';
@@ -202,21 +202,35 @@ export default function HeroSection({
               })}
             </div>
 
-            <a
-              href={buildGeneralWhatsAppUrl(
-                'Quick Nursery Enquiry',
-                undefined,
-                siteContent.whatsappNumber
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2">
+              {siteContent.instagramUrl && siteContent.instagramUrl.startsWith('https://') && (
+                <a
+                  href={siteContent.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#F3D8A4] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-[#E8CA7E]" />
+                  <span>@{siteContent.instagramHandle || 'official_shahrukh_farsi'}</span>
+                </a>
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#E5C989] hover:text-[#F5DFA9] transition-colors whitespace-nowrap"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="tabular-nums">
-                Official WhatsApp: {siteContent.whatsappDisplay}
-              </span>
-            </a>
+
+              <a
+                href={buildGeneralWhatsAppUrl(
+                  'Quick Nursery Enquiry',
+                  undefined,
+                  siteContent.whatsappNumber
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#E5C989] hover:text-[#F5DFA9] transition-colors whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="tabular-nums">
+                  WhatsApp: {siteContent.whatsappDisplay}
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 

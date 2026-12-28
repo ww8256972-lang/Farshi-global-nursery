@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Lock, MessageCircle, X } from 'lucide-react';
+import { Instagram, Lock, MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import type { PolicyContent, SiteContent } from '../types/nursery.ts';
 import { buildGeneralWhatsAppUrl } from '../utils/whatsapp.ts';
 
@@ -43,19 +43,50 @@ export default function Footer({
             </p>
             <p className="mt-2 text-sm text-[#DEC080]">{siteContent.taglinePrimary}</p>
             <p className="mt-1 text-xs text-[#9BB2A3]">{siteContent.taglineSecondary}</p>
-            <a
-              href={buildGeneralWhatsAppUrl(
-                'Nursery Contact',
-                undefined,
-                siteContent.whatsappNumber
+            <div className="mt-5 space-y-2.5 text-sm">
+              <a
+                href={buildGeneralWhatsAppUrl(
+                  'Nursery Contact',
+                  undefined,
+                  siteContent.whatsappNumber
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 font-medium text-[#FAFBF7] hover:text-[#DEC080] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#DEC080] shrink-0" />
+                <span className="tabular-nums">WhatsApp: {siteContent.whatsappDisplay}</span>
+              </a>
+
+              <a
+                href={`tel:+${siteContent.whatsappNumber}`}
+                className="flex items-center gap-2 text-[#D7E3DB] hover:text-[#DEC080] transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#DEC080] shrink-0" />
+                <span className="tabular-nums">+91 {siteContent.whatsappDisplay}</span>
+              </a>
+
+              {siteContent.instagramUrl && siteContent.instagramUrl.startsWith('https://') && (
+                <a
+                  href={siteContent.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-[#D7E3DB] hover:text-[#DEC080] transition-colors"
+                >
+                  <Instagram className="w-4 h-4 text-[#DEC080] shrink-0" />
+                  <span className="break-all">
+                    @{siteContent.instagramHandle || 'official_shahrukh_farsi'}
+                  </span>
+                </a>
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#FAFBF7] hover:text-[#DEC080] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#DEC080]" />
-              <span className="tabular-nums">WhatsApp: {siteContent.whatsappDisplay}</span>
-            </a>
+
+              {siteContent.address && (
+                <div className="flex items-start gap-2 pt-1 text-xs text-[#B7C9BD] leading-relaxed">
+                  <MapPin className="w-4 h-4 text-[#DEC080] shrink-0 mt-0.5" />
+                  <span>{siteContent.address}</span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Navigation */}

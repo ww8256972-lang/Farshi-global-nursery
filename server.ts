@@ -59,9 +59,35 @@ function loadStore(): ServerStoreData {
     }
     for (const m of fallback.media) {
       if (!existingMediaIds.has(m.id) && m.kind === 'reference') {
+        if (m.id === 'ref-sacred-lotus') {
+          const oldIdx = mergedMedia.findIndex((item) => item.id === 'media-wa0018');
+          if (oldIdx !== -1) {
+            mergedMedia[oldIdx] = m;
+            dirty = true;
+            continue;
+          }
+        }
         mergedMedia.push(m);
         dirty = true;
       }
+    }
+    const filteredMedia = mergedMedia.filter((item) => item.id !== 'media-wa0018');
+    if (filteredMedia.length !== mergedMedia.length) dirty = true;
+
+    const mergedSiteContent = parsed.siteContent
+      ? { ...fallback.siteContent, ...parsed.siteContent }
+      : fallback.siteContent;
+    if (
+      !parsed.siteContent?.instagramUrl ||
+      !parsed.siteContent?.instagramHandle ||
+      !parsed.siteContent?.address
+    ) {
+      mergedSiteContent.instagramHandle =
+        parsed.siteContent?.instagramHandle || fallback.siteContent.instagramHandle;
+      mergedSiteContent.instagramUrl =
+        parsed.siteContent?.instagramUrl || fallback.siteContent.instagramUrl;
+      mergedSiteContent.address = parsed.siteContent?.address || fallback.siteContent.address;
+      dirty = true;
     }
 
     const result: ServerStoreData = {
@@ -69,10 +95,10 @@ function loadStore(): ServerStoreData {
       ...parsed,
       products: mergedProducts,
       categories: Array.isArray(parsed.categories) ? parsed.categories : fallback.categories,
-      media: mergedMedia,
+      media: filteredMedia,
       testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : fallback.testimonials,
       enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
-      siteContent: parsed.siteContent ? { ...fallback.siteContent, ...parsed.siteContent } : fallback.siteContent,
+      siteContent: mergedSiteContent,
       policies: parsed.policies ? { ...fallback.policies, ...parsed.policies } : fallback.policies,
       adminAuth: parsed.adminAuth ?? null,
       storageMode: 'local-server',
@@ -308,6 +334,22 @@ const siteContentSchema = z.object({
   taglineSecondary: z.string().trim().max(140),
   whatsappDisplay: z.string().trim().min(7).max(24),
   whatsappNumber: z.string().trim().regex(/^[0-9]{10,15}$/),
+  instagramHandle: z.string().trim().max(80).optional(),
+  instagramUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((val) => {
+      if (!val) return true;
+      try {
+        const u = new URL(val);
+        return u.protocol === 'https:' && u.hostname.endsWith('instagram.com');
+      } catch {
+        return false;
+      }
+    }, 'Enter a valid https://www.instagram.com/... URL')
+    .optional(),
+  address: z.string().trim().max(320).optional(),
   heroHeadline: z.string().trim().min(4).max(120),
   heroSubheadline: z.string().trim().min(4).max(400),
   announcementText: z.string().trim().max(200),
@@ -740,6 +782,40 @@ app.post('/api/admin/upload', requireAdmin, uploadLimiter, (req: Request, res: R
 app.all('/api/*', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
+
+// Serve Google verification HTML, sitemap.xml, and robots.txt directly without SPA fallback
+const PUBLIC_SEO_FILES: Array<{ route: string; file: string; contentType: string }> = [
+  {
+    route: '/google71ad7c154f37b8c3.html',
+    file: 'google71ad7c154f37b8c3.html',
+    contentType: 'text/html; charset=utf-8',
+  },
+  {
+    route: '/sitemap.xml',
+    file: 'sitemap.xml',
+    contentType: 'application/xml; charset=utf-8',
+  },
+  {
+    route: '/robots.txt',
+    file: 'robots.txt',
+    contentType: 'text/plain; charset=utf-8',
+  },
+];
+
+for (const entry of PUBLIC_SEO_FILES) {
+  app.get(entry.route, (_req: Request, res: Response) => {
+    const prodPath = path.resolve(process.cwd(), 'dist', entry.file);
+    const pubPath = path.resolve(process.cwd(), 'public', entry.file);
+    const target = fs.existsSync(prodPath) ? prodPath : pubPath;
+    if (!fs.existsSync(target)) {
+      res.status(404).send('Not found');
+      return;
+    }
+    res.setHeader('Content-Type', entry.contentType);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.sendFile(target);
+  });
+}
 
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';

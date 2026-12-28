@@ -1,28 +1,190 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>/</loc>
+    <loc>https://farshi-global-nursery11.vercel.app/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>/#collection</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>/#care-guide</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>/#gallery</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>/#contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0014_b3c0a7c0.jpg</image:loc>
+      <image:title>Pink-Flesh Guava Sapling &amp; Fruit</image:title>
+      <image:caption>Pink-flesh guava fruit collage beside a young polybag guava sapling</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0015_3e66ce26.jpg</image:loc>
+      <image:title>Green-Skin White-Flesh Guava Sapling</image:title>
+      <image:caption>White-flesh guava sapling in black bag paired with netted green guavas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0013_17d7a8bd.jpg</image:loc>
+      <image:title>Potted Dwarf Guava Fruit Tree</image:title>
+      <image:caption>Potted dwarf guava tree bearing mature green fruits</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0011_694bddba.jpg</image:loc>
+      <image:title>Amaryllis (Hippeastrum) Flowering Collection</image:title>
+      <image:caption>Balcony showcase of colorful red, pink, coral, and striped Amaryllis blooms</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0010_f67b5f95.jpg</image:loc>
+      <image:title>Aglaonema Premium Quartet</image:title>
+      <image:caption>Four potted Aglaonema cultivars in cream ceramic pots on a wood bench</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0012_67b00267.jpg</image:loc>
+      <image:title>Aglaonema 4-Tier Collection Shelf</image:title>
+      <image:caption>Sixteen variegated Aglaonema plants styled across a four-tier wooden rack</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0004_65222e07.jpg</image:loc>
+      <image:title>Snow White Aglaonema Nursery Floor</image:title>
+      <image:caption>Dense nursery bed of potted white-and-green variegated Aglaonema plants</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0007_2010f798.jpg</image:loc>
+      <image:title>Eucalyptus Root-Trainer Tray (Batch View)</image:title>
+      <image:caption>Eucalyptus saplings with bronze-red new shoots inside nursery plug trays</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0006_c2465e70.jpg</image:loc>
+      <image:title>Eucalyptus Root-Trainer Tray (Field View)</image:title>
+      <image:caption>Full gray plastic root-trainer tray of young Eucalyptus saplings in the yard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0009_360d2e25.jpg</image:loc>
+      <image:title>Guava Seed-to-Harvest Guide</image:title>
+      <image:caption>Four-panel educational collage showing guava seeds, sowing, watering seedlings, and ripe fruiting branch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0005_0b3cf234.jpg</image:loc>
+      <image:title>Hindi Farmer Wholesale Catalog Flyer</image:title>
+      <image:caption>Hindi agricultural flyer detailing Eucalyptus, Poplar, grafted Mango, Guava, and Pomegranate varieties</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0008_16d1b2f8.jpg</image:loc>
+      <image:title>Farsi Global Nursery Banner — Classic</image:title>
+      <image:caption>Farsi Global Nursery promotional banner featuring founder portrait and WhatsApp 9456404598</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/aistudio/IMG-20261227-WA0003_7fac6b9b.jpg</image:loc>
+      <image:title>Farsi Global Nursery Banner — Greenhouse</image:title>
+      <image:caption>Farsi Global Nursery greenhouse promotional banner listing plant categories and WhatsApp 9456404598</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/lotus_bloom.jpg</image:loc>
+      <image:title>Sacred Pink Lotus (Kamal)</image:title>
+      <image:caption>Real photograph of blooming pink and ivory Sacred Lotus flowers (Nelumbo nucifera) above deep green leaves</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/mango_tree.jpg</image:loc>
+      <image:title>Grafted Mango Orchard Tree (Kalmi Aam)</image:title>
+      <image:caption>Real photograph of flowering mango trees in a sunlit orchard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/pomegranate_tree.jpg</image:loc>
+      <image:title>Pomegranate Tree in Fruit (Anar)</image:title>
+      <image:caption>Real photograph of a pomegranate tree loaded with ripe red fruits</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/pomegranate_fruit.jpg</image:loc>
+      <image:title>Pomegranate Fruit &amp; Ruby Arils</image:title>
+      <image:caption>Real photograph of whole and opened pomegranate fruit showing glossy red arils</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/hibiscus_red.jpg</image:loc>
+      <image:title>Red Hibiscus Bloom (Gudhal)</image:title>
+      <image:caption>Real photograph of a vivid crimson Hibiscus rosa-sinensis flower among green leaves</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/snake_plant.jpg</image:loc>
+      <image:title>Snake Plant (Sansevieria)</image:title>
+      <image:caption>Real photograph of a potted variegated Snake Plant on a wooden table near a window</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/money_plant.jpg</image:loc>
+      <image:title>Money Plant (Golden Pothos)</image:title>
+      <image:caption>Real photograph of a variegated golden pothos money plant in an indoor pot</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/aloe_vera.jpg</image:loc>
+      <image:title>Aloe Vera Potted Succulent</image:title>
+      <image:caption>Real photograph of a healthy Aloe vera succulent growing in a terracotta pot</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/jasmine_mogra.jpg</image:loc>
+      <image:title>Mogra Jasmine (Arabian Jasmine)</image:title>
+      <image:caption>Real photograph of fragrant white Mogra jasmine flowers with glossy green leaves</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/monstera_deliciosa.jpg</image:loc>
+      <image:title>Monstera Deliciosa</image:title>
+      <image:caption>Real photograph of a mature potted indoor Monstera deliciosa with fenestrated leaves</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/peace_lily.jpg</image:loc>
+      <image:title>Peace Lily (Spathiphyllum)</image:title>
+      <image:caption>Real photograph of a crisp white Peace Lily bloom on a slender green stem</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/marigold_orange.jpg</image:loc>
+      <image:title>Orange Marigold (Genda)</image:title>
+      <image:caption>Real photograph of a full orange marigold flower bloom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/tulsi_holy_basil.jpg</image:loc>
+      <image:title>Tulsi (Holy Basil)</image:title>
+      <image:caption>Real photograph of an aromatic Tulsi holy basil plant with delicate purple flower spikes</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/bougainvillea_pink.jpg</image:loc>
+      <image:title>Pink Bougainvillea (Paper Flower)</image:title>
+      <image:caption>Real photograph of vibrant magenta-pink bougainvillea bracts with white inner blooms</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/red_rose.jpg</image:loc>
+      <image:title>Velvet Red Garden Rose (Gulab)</image:title>
+      <image:caption>Real photograph of a deep crimson garden rose blossom with a visiting honeybee</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/areca_palm.jpg</image:loc>
+      <image:title>Areca Palm (Butterfly Palm)</image:title>
+      <image:caption>Real photograph of graceful clustered Areca palm fronds in a lush garden</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/jade_plant.jpg</image:loc>
+      <image:title>Jade Plant (Crassula ovata)</image:title>
+      <image:caption>Real close-up photograph of glossy green jade succulent leaves with subtle red rims</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/lucky_bamboo.jpg</image:loc>
+      <image:title>Lucky Bamboo (Dracaena sanderiana)</image:title>
+      <image:caption>Real photograph of fresh green Lucky Bamboo stalks and foliage growing in a garden</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/lemon_citrus.jpg</image:loc>
+      <image:title>Lemon Citrus Tree (Nimbu)</image:title>
+      <image:caption>Real photograph of a ripening yellow lemon and green limes on a sunlit citrus tree</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/chrysanthemum_bloom.jpg</image:loc>
+      <image:title>Chrysanthemum (Guldaudi)</image:title>
+      <image:caption>Real macro photograph of a layered golden-yellow chrysanthemum flower bloom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/lavender_bloom.jpg</image:loc>
+      <image:title>English Lavender (Lavandula)</image:title>
+      <image:caption>Real photograph of fragrant purple English lavender flower spikes in sunlight</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/neem_tree.jpg</image:loc>
+      <image:title>Neem Shade Tree (Azadirachta indica)</image:title>
+      <image:caption>Real photograph looking up through a lush sunlit green Neem tree canopy</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://farshi-global-nursery11.vercel.app/assets/nursery/poplar_tree.jpg</image:loc>
+      <image:title>Poplar Tree (Agroforestry Reference)</image:title>
+      <image:caption>Real photograph of tall green poplar cottonwood trees beside a calm meadow stream</image:caption>
+    </image:image>
   </url>
 </urlset>

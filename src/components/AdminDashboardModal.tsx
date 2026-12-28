@@ -1250,10 +1250,33 @@ export default function AdminDashboardModal({
                         onChange={(e) =>
                           setSiteDraft({ ...siteDraft, whatsappDisplay: e.target.value })
                         }
-                        placeholder="WhatsApp Display Number"
+                        placeholder="WhatsApp / Phone Display Number"
+                        className="rounded-lg border border-[#143726]/20 bg-white px-3 py-2"
+                      />
+                      <input
+                        value={siteDraft.instagramHandle || ''}
+                        onChange={(e) =>
+                          setSiteDraft({ ...siteDraft, instagramHandle: e.target.value })
+                        }
+                        placeholder="Instagram Handle (without @)"
+                        className="rounded-lg border border-[#143726]/20 bg-white px-3 py-2"
+                      />
+                      <input
+                        type="url"
+                        value={siteDraft.instagramUrl || ''}
+                        onChange={(e) =>
+                          setSiteDraft({ ...siteDraft, instagramUrl: e.target.value })
+                        }
+                        placeholder="https://www.instagram.com/..."
                         className="rounded-lg border border-[#143726]/20 bg-white px-3 py-2"
                       />
                     </div>
+                    <input
+                      value={siteDraft.address || ''}
+                      onChange={(e) => setSiteDraft({ ...siteDraft, address: e.target.value })}
+                      placeholder="Full Nursery Address"
+                      className="w-full rounded-lg border border-[#143726]/20 bg-white px-3 py-2 text-sm"
+                    />
                     <input
                       value={siteDraft.heroHeadline}
                       onChange={(e) =>

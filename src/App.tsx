@@ -240,6 +240,8 @@ export default function App() {
         <FloatingWhatsApp
           whatsappNumber={store.siteContent.whatsappNumber}
           whatsappDisplay={store.siteContent.whatsappDisplay}
+          instagramUrl={store.siteContent.instagramUrl}
+          instagramHandle={store.siteContent.instagramHandle}
         />
 
         <ProductDetailModal

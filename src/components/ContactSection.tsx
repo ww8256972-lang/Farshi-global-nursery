@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, MessageCircle, Phone, Send } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Instagram, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import SafeImage from './SafeImage.tsx';
 import type { SiteContent } from '../types/nursery.ts';
 import { buildGeneralWhatsAppUrl } from '../utils/whatsapp.ts';
@@ -66,25 +66,67 @@ export default function ContactSection({ siteContent }: ContactSectionProps) {
                 agroforestry quantities. We respond directly via our official business number.
               </p>
 
-              <div className="mt-8 space-y-4">
-                <a
-                  href={buildGeneralWhatsAppUrl(
-                    'Business Enquiry',
-                    undefined,
-                    siteContent.whatsappNumber
+              <div className="mt-8 space-y-3.5">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                  <a
+                    href={buildGeneralWhatsAppUrl(
+                      'Business Enquiry',
+                      undefined,
+                      siteContent.whatsappNumber
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D4B06A] px-6 py-3.5 text-sm font-semibold text-[#0B1E14] hover:bg-[#E2C282] transition-colors min-h-[48px] whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp: {siteContent.whatsappDisplay}</span>
+                  </a>
+
+                  {siteContent.instagramUrl && siteContent.instagramUrl.startsWith('https://') && (
+                    <a
+                      href={siteContent.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-[#E8CA7E]/45 bg-[#123322] px-6 py-3.5 text-sm font-semibold text-[#FAFBF7] hover:bg-[#194A33] hover:border-[#E8CA7E] transition-colors min-h-[48px] whitespace-nowrap"
+                    >
+                      <Instagram className="w-4 h-4 text-[#E8CA7E] shrink-0" />
+                      <span>@{siteContent.instagramHandle || 'official_shahrukh_farsi'}</span>
+                    </a>
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D4B06A] px-7 py-3.5 text-sm font-semibold text-[#0B1E14] hover:bg-[#E2C282] transition-colors min-h-[48px]"
+                </div>
+
+                <a
+                  href={`tel:+${siteContent.whatsappNumber}`}
+                  className="inline-flex items-center gap-2 text-sm text-[#D9E6DD] hover:text-[#E8CA7E] transition-colors pt-1"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Contact on WhatsApp: {siteContent.whatsappDisplay}</span>
+                  <Phone className="w-4 h-4 text-[#DEC080] shrink-0" />
+                  <span className="tabular-nums">Call: +91 {siteContent.whatsappDisplay}</span>
                 </a>
 
-                <div className="flex items-center gap-2 text-sm text-[#D9E6DD] pt-2">
-                  <Phone className="w-4 h-4 text-[#DEC080]" />
-                  <span className="tabular-nums">+91 {siteContent.whatsappDisplay}</span>
-                </div>
+                {siteContent.address && (
+                  <div className="rounded-2xl border border-[#D4B06A]/22 bg-[#091B12]/70 p-4 text-sm text-[#DCE7DF]">
+                    <div className="flex items-start gap-2.5">
+                      <MapPin className="w-4 h-4 text-[#DEC080] shrink-0 mt-0.5" />
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#FAFBF7]">{siteContent.brandName}</p>
+                        <p className="mt-1 text-xs sm:text-sm text-[#C8D8CE] leading-relaxed">
+                          {siteContent.address}
+                        </p>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            `${siteContent.brandName}, ${siteContent.address}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#E5C989] hover:text-white transition-colors"
+                        >
+                          <span>Open location in Google Maps</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
